@@ -1,29 +1,22 @@
 import type { Metadata } from 'next';
-import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
+import { Unbounded, DM_Sans } from 'next/font/google';
 import './globals.css';
 
-const display = Bricolage_Grotesque({
+const display = Unbounded({
   subsets: ['latin'],
   variable: '--font-display',
   display: 'swap',
 });
-const serif = Instrument_Serif({
+const sans = DM_Sans({
   subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-serif',
-  display: 'swap',
-});
-const mono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
+  variable: '--font-sans',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'hitchhubtech — We hitch systems into one network',
+  title: 'hitchhubtech — Tech that clicks together',
   description:
-    'hitchhubtech is a tech solutions studio building AI, cloud and data systems that connect. See the projects we have shipped.',
+    'hitchhubtech builds the AI, cloud and data systems that snap your teams, tools and decisions into one network. See the projects we have shipped.',
 };
 
 export default function RootLayout({
@@ -32,10 +25,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${display.variable} ${serif.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body className="antialiased">
         <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         {children}
       </body>

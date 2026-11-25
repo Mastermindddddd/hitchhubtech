@@ -8,9 +8,11 @@ type Props = {
   delay?: number;
   as?: ElementType;
   className?: string;
+  /** starting rotation in degrees; the element settles to 0 */
+  tilt?: number;
 };
 
-export default function Reveal({ children, delay = 0, as: Tag = 'div', className }: Props) {
+export default function Reveal({ children, delay = 0, as: Tag = 'div', className, tilt = 0 }: Props) {
   const ref = useRef<HTMLElement>(null);
   const [on, setOn] = useState(false);
 
@@ -35,7 +37,7 @@ export default function Reveal({ children, delay = 0, as: Tag = 'div', className
       ref={ref}
       data-reveal
       data-in={on}
-      style={{ '--d': `${delay}ms` } as CSSProperties}
+      style={{ '--d': `${delay}ms`, '--r': `${tilt}deg` } as CSSProperties}
       className={className}
     >
       {children}

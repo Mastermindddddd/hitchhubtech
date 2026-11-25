@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hitchhubtech — Option 4: Isometric</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EEF2FF; --ink:#1B1F3B; --m:#5B6185; --coral:#FF6B6B; --teal:#2EC4B6; --sun:#FFC93C; --indigo:#4361EE; --lilac:#C7CEFF; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:'Lexend',sans-serif; }
+  .wrap { max-width:1360px; margin:0 auto; padding:0 40px; }
+  nav { height:88px; display:flex; justify-content:space-between; align-items:center; }
+  .brand { display:flex; gap:10px; align-items:center; font-weight:800; font-size:22px; }
+  .links { display:flex; gap:34px; align-items:center; font-size:16px; color:var(--m); }
+  .links .cta { background:var(--indigo); color:#fff; padding:13px 22px; border-radius:14px; font-weight:600; box-shadow:0 6px 0 #2B44C2; }
+  .hero { display:grid; grid-template-columns:1fr 1.15fr; gap:30px; align-items:center; padding:40px 0 60px; }
+  .kicker { display:inline-flex; gap:8px; align-items:center; background:#fff; padding:8px 14px; border-radius:12px; font-size:14px; font-weight:600; color:var(--indigo); box-shadow:0 2px 0 var(--lilac); }
+  h1 { margin-top:26px; font-size:84px; line-height:1.02; font-weight:800; letter-spacing:-.035em; }
+  h1 .u { background:linear-gradient(transparent 62%, var(--sun) 62%, var(--sun) 92%, transparent 92%); }
+  .intro { margin-top:24px; font-size:20px; line-height:1.6; color:var(--m); max-width:520px; font-weight:300; }
+  .ctas { margin-top:36px; display:flex; gap:16px; }
+  .btn { padding:18px 26px; border-radius:16px; font-weight:600; font-size:17px; }
+  .btn.p { background:var(--coral); color:#fff; box-shadow:0 6px 0 #D94848; }
+  .btn.s { background:#fff; box-shadow:0 6px 0 var(--lilac); }
+  .stats { margin-top:44px; display:flex; gap:40px; }
+  .stats b { display:block; font-size:36px; font-weight:800; }
+  .stats span { color:var(--m); font-size:14px; }
+  .center { text-align:center; }
+  h2 { font-size:56px; font-weight:800; letter-spacing:-.03em; line-height:1.08; }
+  .sub { margin-top:14px; color:var(--m); font-size:19px; font-weight:300; }
+  .cards { margin-top:50px; display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .card { background:#fff; border-radius:28px; padding:28px; box-shadow:0 8px 0 var(--lilac); }
+  .card .art { height:170px; border-radius:20px; display:grid; place-items:center; }
+  .card .tag { margin-top:22px; display:inline-block; font-size:13px; font-weight:600; padding:5px 12px; border-radius:10px; }
+  .card h3 { margin-top:12px; font-size:28px; font-weight:700; }
+  .card p { margin-top:8px; color:var(--m); font-size:16px; line-height:1.6; font-weight:300; }
+  .card .mt { margin-top:20px; display:flex; align-items:baseline; gap:10px; }
+  .card .mt b { font-size:40px; font-weight:800; }
+  .card .mt span { color:var(--m); font-size:14px; }
+  .steps { margin-top:50px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .step { background:#fff; border-radius:24px; padding:28px; box-shadow:0 8px 0 var(--lilac); }
+  .step .n { width:56px; height:56px; border-radius:16px; display:grid; place-items:center; font-weight:800; font-size:22px; color:#fff; }
+  .step h3 { margin-top:20px; font-size:22px; font-weight:700; }
+  .step p { margin-top:8px; color:var(--m); font-size:16px; line-height:1.6; font-weight:300; }
+  .cta-sec { margin:110px 0 50px; background:var(--indigo); color:#fff; border-radius:36px; padding:64px; display:grid; grid-template-columns:1.2fr 1fr; align-items:center; box-shadow:0 10px 0 #2B44C2; }
+  .cta-sec h2 { font-size:62px; }
+  .cta-sec .btn { display:inline-block; margin-top:30px; background:var(--sun); color:var(--ink); box-shadow:0 6px 0 #D9A41E; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand"><svg width="34" height="34" viewBox="0 0 32 32"><circle cx="12" cy="16" r="8" fill="none" stroke="#4361EE" stroke-width="3.5"/><circle cx="20" cy="16" r="8" fill="none" stroke="#FF6B6B" stroke-width="3.5"/></svg>hitchhubtech</div>
+    <div class="links"><span>Work</span><span>Process</span><span>About</span><span class="cta">Start a project</span></div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <span class="kicker">● Tech solutions studio</span>
+      <h1>We build the <span class="u">hub</span> your systems plug into.</h1>
+      <p class="intro">hitchhubtech designs and ships the AI, cloud and data systems that connect your teams, machines and decisions — then hands them over running.</p>
+      <div class="ctas"><span class="btn p">See our work →</span><span class="btn s">How we work</span></div>
+      <div class="stats"><div><b>06</b><span>systems live</span></div><div><b>40k</b><span>devices connected</span></div><div><b>1 day</b><span>reply time</span></div></div>
+    </div>
+    <svg id="scene" viewBox="0 0 760 620" width="100%"></svg>
+  </section>
+
+  <section style="padding-top:80px" class="center">
+    <h2>Projects we've plugged in</h2>
+    <p class="sub">Each one designed, built and handed over live.</p>
+  </section>
+  <div class="cards">
+    <div class="card"><div class="art" style="background:#FFE3E3"><svg class="mini" data-c="#FF6B6B" data-k="ai" viewBox="0 0 220 160" width="220"></svg></div><span class="tag" style="background:#FFE3E3;color:#C93D3D">AI / ML · 2025</span><h3>Orbitline</h3><p>Demand forecasting for a regional logistics network.</p><div class="mt"><b>31%</b><span>fewer empty legs</span></div></div>
+    <div class="card"><div class="art" style="background:#DDE3FF"><svg class="mini" data-c="#4361EE" data-k="cloud" viewBox="0 0 220 160" width="220"></svg></div><span class="tag" style="background:#DDE3FF;color:#2B44C2">Cloud · 2025</span><h3>Fieldmesh</h3><p>A multi-region control plane for agritech sensors.</p><div class="mt"><b>40k</b><span>devices online</span></div></div>
+    <div class="card"><div class="art" style="background:#D5F5F2"><svg class="mini" data-c="#2EC4B6" data-k="data" viewBox="0 0 220 160" width="220"></svg></div><span class="tag" style="background:#D5F5F2;color:#178F84">Data · 2024</span><h3>Ledgerline</h3><p>Real-time reconciliation for a payments processor.</p><div class="mt"><b>4h</b><span>close, from 2 days</span></div></div>
+  </div>
+
+  <section style="padding-top:110px" class="center"><h2>Four steps, every project</h2></section>
+  <div class="steps">
+    <div class="step"><div class="n" style="background:var(--coral)">1</div><h3>Map the route</h3><p>See where data and decisions get stuck.</p></div>
+    <div class="step"><div class="n" style="background:var(--sun)">2</div><h3>Design the hub</h3><p>The model, pipeline or platform at the center.</p></div>
+    <div class="step"><div class="n" style="background:var(--teal)">3</div><h3>Build weekly</h3><p>Working builds on real data from week one.</p></div>
+    <div class="step"><div class="n" style="background:var(--indigo)">4</div><h3>Launch live</h3><p>Ship, train your team, stay on call.</p></div>
+  </div>
+
+  <section class="cta-sec">
+    <div><h2>Ready to plug in your systems?</h2><span class="btn">hello@hitchhubtech.com →</span></div>
+    <svg class="mini" data-c="#FFC93C" data-k="hub" viewBox="0 0 220 160" width="100%"></svg>
+  </section>
+  <p style="display:flex;justify-content:space-between;color:var(--m);padding-bottom:40px"><span>© 2026 hitchhubtech</span><span>AI · Cloud · Data · Product</span></p>
+</div>
+
+<script>
+// Tiny isometric renderer: blocks are drawn as three shaded faces.
+const C30 = Math.cos(Math.PI/6), S30 = 0.5;
+function shade(hex, f){ const n=parseInt(hex.slice(1),16); let r=n>>16,g=n>>8&255,b=n&255;
+  const m=c=>Math.max(0,Math.min(255,Math.round(f>1? c+(255-c)*(f-1): c*f))); return `rgb(${m(r)},${m(g)},${m(b)})`; }
+function makeIso(ox, oy, s){
+  const P=(x,y,z)=>[ox+(x-y)*C30*s, oy+(x+y)*S30*s - z*s];
+  const poly=(pts,fill)=>`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${fill}" stroke="rgba(27,31,59,.18)" stroke-width="1" stroke-linejoin="round"/>`;
+  return {
+    P,
+    block(x,y,z,w,d,h,c){ return poly([P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)],shade(c,1.25))
+      + poly([P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)],c)
+      + poly([P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)],shade(c,.78)); },
+  };
+}
+// Main scene
+(function(){
+  const iso = makeIso(380, 150, 26);
+  let s = '';
+  s += iso.block(0,0,-0.6,12,12,0.6,'#C7CEFF');                  // platform
+  const pipe=(x1,y1,x2,y2,c)=>{ const a=iso.P(x1,y1,0.35), b=iso.P(x2,y2,0.35);
+    return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="10" stroke-linecap="round"/>`; };
+  s += pipe(2.5,6,5,6,'#FF6B6B') + pipe(6,2.5,6,5,'#4361EE') + pipe(7,6,9.5,6,'#2EC4B6') + pipe(6,7,6,9.5,'#FFC93C');
+  // AI (back-left)
+  s += iso.block(0.8,4.8,0,2.4,2.4,1.6,'#FF6B6B') + iso.block(1.3,5.3,1.6,1.4,1.4,1,'#FF8E8E');
+  // Cloud servers (back-right)
+  s += iso.block(4.8,0.8,0,2.4,2.4,0.8,'#4361EE') + iso.block(4.8,0.8,0.9,2.4,2.4,0.8,'#5C78F2') + iso.block(4.8,0.8,1.8,2.4,2.4,0.8,'#7A91F7');
+  // Hub tower (center)
+  s += iso.block(5,5,0,2,2,3.4,'#1B1F3B') + iso.block(4.6,4.6,3.4,2.8,2.8,0.5,'#FFC93C');
+  // Data (front-right)
+  s += iso.block(9,4.9,0,2.2,2.2,0.7,'#2EC4B6') + iso.block(9,4.9,0.8,2.2,2.2,0.7,'#4FD3C7') + iso.block(9,4.9,1.6,2.2,2.2,0.7,'#74E0D6');
+  // Product (front-left)
+  s += iso.block(4.9,9,0,2.2,2.2,1.2,'#FFC93C') + iso.block(5.4,9.5,1.2,1.2,1.2,0.6,'#FFDA6E');
+  // labels
+  const lab=(x,y,z,t,c)=>{ const p=iso.P(x,y,z); return `<g><rect x="${p[0]-46}" y="${p[1]-18}" width="92" height="32" rx="10" fill="#fff" stroke="${c}" stroke-width="2"/><text x="${p[0]}" y="${p[1]+3}" text-anchor="middle" font-family="Lexend" font-weight="600" font-size="14" fill="#1B1F3B">${t}</text></g>`; };
+  s += lab(2,6,4.2,'AI','#FF6B6B') + lab(6,2,4.2,'Cloud','#4361EE') + lab(10.1,6,3.6,'Data','#2EC4B6') + lab(6,10.1,3,'Product','#FFC93C') + lab(6,6,5.4,'HUB','#1B1F3B');
+  document.getElementById('scene').innerHTML = s;
+})();
+// Mini scenes
+document.querySelectorAll('.mini').forEach(el=>{
+  const iso = makeIso(110, 38, 15), c=el.dataset.c, k=el.dataset.k; let s='';
+  s += iso.block(0,0,-0.4,5,5,0.4,'#ffffff');
+  if(k==='ai') s += iso.block(1,1,0,3,3,1.6,c)+iso.block(1.7,1.7,1.6,1.6,1.6,1,c);
+  if(k==='cloud') s += iso.block(1,1,0,3,3,0.9,c)+iso.block(1,1,1,3,3,0.9,c)+iso.block(1,1,2,3,3,0.9,c);
+  if(k==='data') s += iso.block(0.6,0.6,0,1.6,3.8,0.9,c)+iso.block(2.8,0.6,0,1.6,3.8,1.8,c);
+  if(k==='hub') s += iso.block(1.5,1.5,0,2,2,3,'#1B1F3B')+iso.block(1.1,1.1,3,2.8,2.8,0.5,c);
+  el.innerHTML = s;
+});
+</script>
+</body>
+</html>

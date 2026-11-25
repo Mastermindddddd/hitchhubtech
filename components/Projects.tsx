@@ -1,77 +1,60 @@
-import { projects } from '@/data/projects';
+import type { CSSProperties } from 'react';
+import { projects, toneBg } from '@/data/projects';
 import Reveal from './Reveal';
+import CountUp from './CountUp';
 
 export default function Projects() {
   return (
-    <section id="work" className="relative bg-ink text-paper -mt-10 pt-32 pb-28 rounded-t-[2.5rem] md:rounded-t-[4rem]">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="flex items-end justify-between flex-wrap gap-8 mb-16">
-          <div>
-            <Reveal as="p" className="font-mono text-xs uppercase tracking-[0.18em] text-lime mb-5">
-              (01) Selected work
-            </Reveal>
-            <Reveal
-              as="h2"
-              delay={100}
-              className="font-display font-semibold tracking-[-0.03em] leading-[0.95] text-[clamp(2.1rem,4.4vw,3.9rem)]"
-            >
-              Systems we{' '}
-              <em className="font-serif font-normal italic text-lime">shipped</em>,
-              <br />
-              not slideware.
-            </Reveal>
-          </div>
-          <Reveal delay={200} className="max-w-xs">
-            <p className="text-paper/65 text-[15px] leading-relaxed">
-              Six stops on the network so far — each one designed, built and
-              handed off live.
-            </p>
-          </Reveal>
-        </div>
+    <section id="work" className="mx-auto max-w-site px-4 pt-24 sm:px-6 md:pt-32 lg:px-10">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <Reveal as="h2" className="font-display text-[clamp(2.4rem,5.6vw,4.3rem)] font-black leading-[1] tracking-[-0.035em]">
+          Stuff we&apos;ve
+          <br />
+          shipped <span className="inline-block rotate-[8deg]">✌︎</span>
+        </Reveal>
+        <Reveal as="p" delay={100} className="max-w-sm text-[17px] font-medium leading-relaxed">
+          Six systems now running in production — each one connecting tools
+          that used to work alone.
+        </Reveal>
       </div>
 
-      <ol className="border-t border-paper/15">
+      <ul className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         {projects.map((p, i) => (
-          <li key={p.id} className="border-b border-paper/15">
-            <Reveal delay={Math.min(i, 2) * 100}>
-              <article className="row">
-                <div className="mx-auto max-w-7xl px-6 py-9 md:py-11 grid gap-x-8 gap-y-5 md:grid-cols-12 items-start">
-                  <div className="md:col-span-1 font-mono text-xs pt-3 row-dim">{p.node}</div>
-
-                  <div className="md:col-span-5">
-                    <h3 className="font-display font-semibold tracking-[-0.03em] leading-none text-[clamp(1.7rem,2.8vw,2.5rem)]">
-                      {p.name}
-                    </h3>
-                    <div className="mt-4 flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[11px] uppercase tracking-wider rounded-full border border-current/40 px-3 py-1">
-                        {p.category}
-                      </span>
-                      {p.stack.map((s) => (
-                        <span key={s} className="font-mono text-[11px] row-dim px-1">
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <p className="md:col-span-4 text-[15px] leading-relaxed row-dim md:pt-2">
-                    {p.summary}
-                  </p>
-
-                  <div className="md:col-span-2 flex md:flex-col md:items-end items-baseline justify-between gap-1 md:text-right">
-                    <p className="font-serif italic leading-none row-accent text-[clamp(2rem,3vw,2.7rem)]">
-                      {p.metric.value}
-                    </p>
-                    <p className="font-mono text-[10px] uppercase tracking-wider row-dim max-w-[10rem] md:ml-auto">
-                      {p.metric.label} · {p.year}
-                    </p>
-                  </div>
-                </div>
-              </article>
-            </Reveal>
-          </li>
+          <Reveal
+            as="li"
+            key={p.id}
+            delay={(i % 3) * 100}
+            tilt={i % 2 ? 3 : -3}
+            className="flex"
+          >
+            <article
+              className={`lift box flex w-full flex-col gap-4 p-7 ${toneBg[p.tone]}`}
+              style={{ '--tip': i % 2 ? '1deg' : '-1deg' } as CSSProperties}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="chip">
+                  {p.category} · {p.year}
+                </span>
+              </div>
+              <h3 className="font-display text-[clamp(1.7rem,2.4vw,2.1rem)] font-black tracking-[-0.02em]">{p.name}</h3>
+              <p className="text-[17px] font-medium leading-[1.5] text-pretty">{p.summary}</p>
+              <ul className="flex flex-wrap gap-2 text-[13px] font-bold" aria-label="Stack">
+                {p.stack.map((s) => (
+                  <li key={s} className="rounded-full border-2 border-ink/80 px-2.5 py-0.5">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto flex items-center justify-between gap-4 rounded-[18px] border-[3px] border-ink bg-white px-5 py-4">
+                <b className="font-display text-[clamp(2rem,3vw,2.6rem)] font-black leading-none">
+                  <CountUp value={p.metric.value} />
+                </b>
+                <span className="max-w-[9rem] text-right text-[14px] font-bold leading-snug">{p.metric.label}</span>
+              </div>
+            </article>
+          </Reveal>
         ))}
-      </ol>
+      </ul>
     </section>
   );
 }

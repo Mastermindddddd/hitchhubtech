@@ -9,16 +9,21 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        paper: '#F2EEE4',
-        paper2: '#E6E0D0',
-        ink: '#0F0F0D',
-        lime: '#D4FF3A',
-        flame: '#FF5A2B',
+        cream: '#FFF4E0',
+        ink: '#121212',
+        pink: '#FF6FB5',
+        lemon: '#FFE14D',
+        lav: '#B9A6FF',
+        mint: '#7CF2C1',
+        orange: '#FF8A3D',
+        sky: '#7CC8FF',
       },
       fontFamily: {
         display: ['var(--font-display)', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+      },
+      maxWidth: {
+        site: '85rem',
       },
     },
   },

@@ -1,7 +1,19 @@
+export type Tone = 'lav' | 'mint' | 'lemon' | 'pink' | 'sky' | 'orange';
+
+// Tailwind needs full class names, so map tones here.
+export const toneBg: Record<Tone, string> = {
+  lav: 'bg-lav',
+  mint: 'bg-mint',
+  lemon: 'bg-lemon',
+  pink: 'bg-pink',
+  sky: 'bg-sky',
+  orange: 'bg-orange',
+};
+
 export type Project = {
   id: string;
-  node: string;
   name: string;
+  tone: Tone;
   category: string;
   summary: string;
   stack: string[];
@@ -13,76 +25,68 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'orbitline',
-    node: 'N-01',
     name: 'Orbitline',
+    tone: 'lav',
     category: 'AI / ML',
     summary:
-      'A demand-forecasting engine for a regional logistics network, cutting empty-leg routes by predicting freight demand three days out.',
-    stack: ['Python', 'PyTorch', 'AWS Sagemaker', 'Kafka'],
+      'A demand-forecasting engine for a regional logistics network that predicts freight three days out.',
+    stack: ['Python', 'PyTorch', 'Kafka'],
     year: '2025',
-    metric: { label: 'Empty legs reduced', value: '31%' },
+    metric: { label: 'fewer empty legs', value: '31%' },
   },
   {
     id: 'fieldmesh',
-    node: 'N-02',
     name: 'Fieldmesh',
-    category: 'Cloud infra',
+    tone: 'mint',
+    category: 'Cloud',
     summary:
-      'Multi-region infrastructure for an agritech sensor fleet, syncing 40,000 field devices through a single resilient control plane.',
-    stack: ['Go', 'Kubernetes', 'Terraform', 'MQTT'],
+      'One resilient control plane syncing an agritech fleet of field sensors across regions.',
+    stack: ['Go', 'Kubernetes', 'MQTT'],
     year: '2025',
-    metric: { label: 'Devices online', value: '40k' },
+    metric: { label: 'devices online', value: '40k' },
   },
   {
     id: 'ledgerline',
-    node: 'N-03',
     name: 'Ledgerline',
-    category: 'Data platform',
+    tone: 'lemon',
+    category: 'Data',
     summary:
-      'A real-time reconciliation pipeline for a payments processor, collapsing a two-day close into a same-day automated review.',
-    stack: ['Rust', 'ClickHouse', 'dbt', 'Airflow'],
+      'Real-time reconciliation for a payments processor that turned a two-day close into a same-day review.',
+    stack: ['Rust', 'ClickHouse', 'dbt'],
     year: '2024',
-    metric: { label: 'Close time', value: '2d → 4h' },
+    metric: { label: 'close, down from 2 days', value: '4h' },
   },
   {
-    id: 'co-pilot-desk',
-    node: 'N-04',
-    name: 'Deskline Copilot',
+    id: 'deskline',
+    name: 'Deskline',
+    tone: 'pink',
     category: 'AI / ML',
     summary:
-      'An assistive layer inside a support team\u2019s helpdesk that drafts replies from prior tickets and internal docs, reviewed before sending.',
-    stack: ['TypeScript', 'Claude API', 'pgvector', 'Next.js'],
+      'An assistant inside a support helpdesk that drafts replies from past tickets and docs, reviewed before sending.',
+    stack: ['TypeScript', 'Claude API', 'pgvector'],
     year: '2024',
-    metric: { label: 'First-reply time', value: '-58%' },
+    metric: { label: 'faster first reply', value: '58%' },
   },
   {
     id: 'routecast',
-    node: 'N-05',
     name: 'Routecast',
-    category: 'Product engineering',
+    tone: 'sky',
+    category: 'Product',
     summary:
-      'A dispatcher console rebuilt from a 15-year-old desktop tool into a live, map-first web app used by 300 dispatchers daily.',
-    stack: ['React', 'Mapbox GL', 'GraphQL', 'PostgreSQL'],
+      'A 15-year-old desktop dispatch tool rebuilt as a live, map-first web app.',
+    stack: ['React', 'Mapbox GL', 'GraphQL'],
     year: '2023',
-    metric: { label: 'Daily active dispatchers', value: '300' },
+    metric: { label: 'dispatchers daily', value: '300' },
   },
   {
     id: 'signalwell',
-    node: 'N-06',
     name: 'Signalwell',
-    category: 'Data platform',
+    tone: 'orange',
+    category: 'Integration',
     summary:
-      'A patient-flow monitoring layer for a hospital network, surfacing bed and staffing bottlenecks four hours before they hit capacity.',
-    stack: ['Python', 'Snowflake', 'dbt', 'Looker'],
+      'A patient-flow layer joining a hospital network’s bed, staffing and admissions systems.',
+    stack: ['Python', 'Snowflake', 'FHIR'],
     year: '2023',
-    metric: { label: 'Lead time on bottlenecks', value: '4h' },
+    metric: { label: 'earlier warning on bottlenecks', value: '4h' },
   },
-];
-
-export const capabilities = [
-  'AI / ML systems',
-  'Cloud infrastructure',
-  'Data platforms',
-  'Product engineering',
-  'Systems integration',
 ];

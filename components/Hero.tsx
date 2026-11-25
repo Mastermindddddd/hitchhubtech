@@ -1,75 +1,47 @@
-import HeroStack from './HeroStack';
+import type { CSSProperties } from 'react';
+import HeroArt from './HeroArt';
+import RotatingWord from './RotatingWord';
 
-const lines = [
-  { text: 'We hitch', d: 100 },
-  { text: 'your systems', d: 200 },
-  { text: 'into one', d: 300 },
-];
+const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 export default function Hero() {
   return (
-    <section id="top" className="relative pt-28 pb-14 md:pt-36 md:pb-16 lg:pb-28">
-      <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-6 items-center">
-        <div>
-          <p
-            className="hero-fade font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-ink/70 mb-6 md:mb-8 flex items-center gap-3"
-            style={{ ['--d' as string]: '0ms' }}
-          >
-            <span className="inline-block w-2 h-2 rounded-full bg-flame" />
-            Tech solutions studio — AI · Cloud · Data
-          </p>
-
-          <h1 className="font-display font-semibold leading-[0.92] tracking-[-0.035em] text-[clamp(2.75rem,6vw,5.4rem)]">
-            {lines.map((l) => (
-              <span key={l.text} className="line-mask">
-                <span style={{ ['--d' as string]: `${l.d}ms` }}>{l.text}</span>
-              </span>
-            ))}
-            <span className="line-mask">
-              <span style={{ ['--d' as string]: '400ms' }}>
-                <em className="font-serif font-normal italic tracking-[-0.02em] pr-[0.08em] relative">
-                  network
-                  <svg
-                    className="absolute left-0 -bottom-[0.02em] w-full h-[0.14em] text-flame"
-                    viewBox="0 0 200 12"
-                    preserveAspectRatio="none"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path d="M2 8c30-8 60 4 98-1s62-5 98 0" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-                  </svg>
-                </em>
-                <span className="text-flame">.</span>
-              </span>
+    <section className="mx-auto grid max-w-site items-center gap-14 px-4 pb-16 pt-14 sm:px-6 md:pt-20 lg:grid-cols-[1.2fr_1fr] lg:gap-10 lg:px-10 lg:pb-20">
+      <div>
+        <h1 className="font-display text-[clamp(3rem,8.4vw,6.4rem)] font-black leading-[1.02] tracking-[-0.035em]">
+          <span className="sr-only">Tech that clicks together.</span>
+          <span aria-hidden="true">
+            <span className="hero-in block" style={d(0)}>Tech that</span>
+            <span className="hero-in block py-[0.08em]" style={d(100)}>
+              <RotatingWord
+                words={[
+                  { text: 'clicks', className: 'bg-lemon' },
+                  { text: 'syncs', className: 'bg-mint' },
+                  { text: 'ships', className: 'bg-lav' },
+                ]}
+              />
             </span>
-          </h1>
+            <span className="hero-in block" style={d(200)}>together.</span>
+          </span>
+        </h1>
 
-          <p
-            className="hero-fade mt-8 md:mt-10 text-[17px] leading-relaxed text-ink/70 max-w-[32rem]"
-            style={{ ['--d' as string]: '700ms' }}
-          >
-            hitchhubtech designs and ships the AI, cloud and data systems that
-            link teams, machines and decisions together — then hands them over
-            running.
-          </p>
+        <p className="hero-in mt-8 max-w-[34rem] text-[clamp(1.1rem,1.6vw,1.3rem)] font-medium leading-[1.5] text-pretty" style={d(300)}>
+          hitchhubtech builds the AI, cloud and data systems that snap your
+          teams, tools and decisions into one network — and we ship them
+          running.
+        </p>
 
-          <div
-            className="hero-fade mt-9 flex flex-wrap items-center gap-3"
-            style={{ ['--d' as string]: '800ms' }}
-          >
-            <a href="#work" className="btn btn-ink">
-              See the work <span className="arrow">↗</span>
-            </a>
-            <a href="#contact" className="btn btn-line">
-              Talk to us
-            </a>
-          </div>
-        </div>
-
-        <div className="relative w-full">
-          <HeroStack />
+        <div className="hero-in mt-9 flex flex-wrap gap-4" style={d(400)}>
+          <a href="#work" className="pbtn bg-mint px-7 py-4 text-[17px]">
+            See our work <span className="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="#contact" className="pbtn bg-white px-7 py-4 text-[17px]">
+            Book a call
+          </a>
         </div>
       </div>
+
+      <HeroArt />
     </section>
   );
 }

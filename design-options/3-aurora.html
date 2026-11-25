@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hitchhubtech — Option 3: Aurora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#06060F; --v:#7C3AED; --c:#22D3EE; --p:#F472B6; --t:#EDEBFF; --m:rgba(237,235,255,.62); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--t); font-family:'Sora',sans-serif; overflow-x:hidden; }
+  .aur { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+  .blob { position:absolute; border-radius:50%; filter:blur(90px); opacity:.55; }
+  .wrap { max-width:1360px; margin:0 auto; padding:0 40px; position:relative; }
+  nav { display:flex; justify-content:space-between; align-items:center; margin-top:22px; padding:12px 12px 12px 24px; border-radius:99px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); backdrop-filter:blur(14px); }
+  .brand { display:flex; gap:10px; align-items:center; font-weight:600; font-size:19px; }
+  .links { display:flex; gap:30px; align-items:center; font-size:15px; color:var(--m); }
+  .links .cta { color:#0B0B18; background:#fff; padding:11px 20px; border-radius:99px; font-weight:600; }
+  .hero { text-align:center; padding:110px 0 40px; }
+  .pill { display:inline-flex; gap:10px; align-items:center; padding:8px 16px 8px 8px; border-radius:99px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); font-size:14px; color:var(--m); }
+  .pill b { background:linear-gradient(90deg,var(--v),var(--c)); color:#fff; padding:4px 10px; border-radius:99px; font-weight:600; font-size:12px; }
+  h1 { margin-top:30px; font-size:104px; line-height:1; font-weight:600; letter-spacing:-.045em; }
+  .grad { background:linear-gradient(95deg,#A78BFA 0%,#22D3EE 45%,#F472B6 100%); -webkit-background-clip:text; color:transparent; }
+  .intro { margin:28px auto 0; max-width:640px; font-size:20px; line-height:1.6; color:var(--m); font-weight:300; }
+  .ctas { margin-top:40px; display:flex; gap:14px; justify-content:center; }
+  .btn { padding:17px 28px; border-radius:99px; font-weight:600; font-size:16px; }
+  .btn.p { background:linear-gradient(90deg,var(--v),#4F46E5); box-shadow:0 10px 40px -8px rgba(124,58,237,.8), inset 0 1px 0 rgba(255,255,255,.3); }
+  .btn.g { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.15); }
+  .orbit { margin:60px auto 0; width:100%; max-width:1100px; display:block; }
+  .glass { background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.1); border-radius:28px; backdrop-filter:blur(16px); }
+  .eyebrow { font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--c); }
+  h2 { font-size:62px; font-weight:600; letter-spacing:-.04em; line-height:1.05; margin-top:14px; }
+  .cards { margin-top:50px; display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .card { padding:32px; min-height:360px; display:flex; flex-direction:column; }
+  .icon { width:52px; height:52px; border-radius:16px; display:grid; place-items:center; }
+  .card h3 { margin-top:26px; font-size:28px; font-weight:600; letter-spacing:-.02em; }
+  .card p { margin-top:10px; color:var(--m); font-size:17px; line-height:1.6; font-weight:300; }
+  .card .mt { margin-top:auto; padding-top:26px; border-top:1px solid rgba(255,255,255,.08); display:flex; justify-content:space-between; align-items:end; }
+  .card .mt b { font-size:52px; font-weight:600; letter-spacing:-.04em; }
+  .card .mt span { color:var(--m); font-size:14px; }
+  .steps { margin-top:50px; display:grid; grid-template-columns:repeat(4,1fr); gap:22px; position:relative; }
+  .steps:before { content:''; position:absolute; left:40px; right:40px; top:38px; height:2px; background:linear-gradient(90deg,var(--v),var(--c),var(--p)); box-shadow:0 0 20px rgba(34,211,238,.7); }
+  .step { padding:0 6px; position:relative; }
+  .dot { width:76px; height:76px; border-radius:50%; display:grid; place-items:center; font-weight:600; font-size:20px; background:#0D0D1F; border:1px solid rgba(255,255,255,.15); box-shadow:0 0 0 6px var(--bg); }
+  .step h3 { margin-top:26px; font-size:24px; font-weight:600; }
+  .step p { margin-top:10px; color:var(--m); font-size:16px; line-height:1.6; font-weight:300; }
+  .cta-sec { margin:120px 0 50px; padding:90px 60px; text-align:center; position:relative; overflow:hidden; border-radius:36px; border:1px solid rgba(255,255,255,.12); }
+  .cta-sec h2 { font-size:80px; margin:0; }
+  .foot { display:flex; justify-content:space-between; color:var(--m); font-size:14px; padding-bottom:40px; }
+</style>
+</head>
+<body>
+<div style="position:relative">
+  <div class="aur">
+    <div class="blob" style="width:700px;height:520px;background:var(--v);left:-120px;top:120px"></div>
+    <div class="blob" style="width:620px;height:460px;background:#0EA5E9;right:-80px;top:40px;opacity:.45"></div>
+    <div class="blob" style="width:520px;height:420px;background:var(--p);left:40%;top:620px;opacity:.35"></div>
+  </div>
+  <div class="wrap">
+    <nav>
+      <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="lg" x1="0" x2="1"><stop stop-color="#A78BFA"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><circle cx="12" cy="16" r="8" stroke="url(#lg)" stroke-width="3"/><circle cx="20" cy="16" r="8" stroke="#F472B6" stroke-width="3"/></svg>hitchhubtech</div>
+      <div class="links"><span>Work</span><span>Process</span><span>Studio</span><span class="cta">Start a project</span></div>
+    </nav>
+    <section class="hero">
+      <span class="pill"><b>New</b> 6 systems now live in production →</span>
+      <h1>Connect everything.<br><span class="grad">Intelligently.</span></h1>
+      <p class="intro">hitchhubtech designs and ships AI, cloud and data systems that link your teams, machines and decisions into a single, living network.</p>
+      <div class="ctas"><span class="btn p">See our work</span><span class="btn g">How we work →</span></div>
+      <svg class="orbit" viewBox="0 0 1100 440">
+        <defs>
+          <radialGradient id="core"><stop stop-color="#fff"/><stop offset=".35" stop-color="#A78BFA"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ring" x1="0" x2="1"><stop stop-color="#7C3AED" stop-opacity=".1"/><stop offset=".5" stop-color="#22D3EE"/><stop offset="1" stop-color="#F472B6" stop-opacity=".1"/></linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g fill="none" stroke="url(#ring)" stroke-width="1.5">
+          <ellipse cx="550" cy="230" rx="500" ry="150"/><ellipse cx="550" cy="230" rx="360" ry="108"/><ellipse cx="550" cy="230" rx="220" ry="66"/>
+        </g>
+        <g stroke="rgba(255,255,255,.18)" stroke-width="1"><path d="M550 230 L130 300 M550 230 L960 150 M550 230 L300 140 M550 230 L820 300 M550 230 L700 168 M550 230 L380 286"/></g>
+        <circle cx="550" cy="230" r="110" fill="url(#core)" opacity=".7"/>
+        <circle cx="550" cy="230" r="36" fill="#fff" filter="url(#glow)"/>
+        <g filter="url(#glow)">
+          <circle cx="130" cy="300" r="9" fill="#22D3EE"/><circle cx="960" cy="150" r="9" fill="#F472B6"/><circle cx="300" cy="140" r="7" fill="#A78BFA"/>
+          <circle cx="820" cy="300" r="7" fill="#22D3EE"/><circle cx="700" cy="168" r="6" fill="#F472B6"/><circle cx="380" cy="286" r="6" fill="#A78BFA"/>
+        </g>
+        <g font-family="Sora" font-size="14" fill="rgba(237,235,255,.85)">
+          <rect x="60" y="318" width="140" height="38" rx="19" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.15)"/><text x="130" y="342" text-anchor="middle">AI models</text>
+          <rect x="890" y="96" width="140" height="38" rx="19" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.15)"/><text x="960" y="120" text-anchor="middle">Cloud infra</text>
+          <rect x="230" y="86" width="140" height="38" rx="19" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.15)"/><text x="300" y="110" text-anchor="middle">Data</text>
+          <rect x="750" y="318" width="140" height="38" rx="19" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.15)"/><text x="820" y="342" text-anchor="middle">Your teams</text>
+        </g>
+      </svg>
+    </section>
+  </div>
+</div>
+
+<div class="wrap">
+  <section style="padding-top:90px">
+    <div class="eyebrow">Selected work</div>
+    <h2>Systems we shipped,<br><span class="grad">still running today.</span></h2>
+    <div class="cards">
+      <div class="card glass"><div class="icon" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">✦</div><h3>Orbitline</h3><p>Demand forecasting for a regional logistics network, three days out.</p><div class="mt"><b class="grad">31%</b><span>fewer empty legs</span></div></div>
+      <div class="card glass"><div class="icon" style="background:linear-gradient(135deg,#0EA5E9,#22D3EE)">☁</div><h3>Fieldmesh</h3><p>A multi-region control plane for an agritech sensor fleet.</p><div class="mt"><b class="grad">40k</b><span>devices online</span></div></div>
+      <div class="card glass"><div class="icon" style="background:linear-gradient(135deg,#DB2777,#F472B6)">◈</div><h3>Ledgerline</h3><p>Real-time reconciliation for a payments processor.</p><div class="mt"><b class="grad">4h</b><span>close, from 2 days</span></div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:120px">
+    <div class="eyebrow">Process</div>
+    <h2>Four steps. Every time.</h2>
+    <div class="steps">
+      <div class="step"><div class="dot">01</div><h3>Map the route</h3><p>Where data and decisions break down today.</p></div>
+      <div class="step"><div class="dot">02</div><h3>Architect the hub</h3><p>The model, pipeline or platform at the center.</p></div>
+      <div class="step"><div class="dot">03</div><h3>Build in the open</h3><p>Weekly builds on real data from week one.</p></div>
+      <div class="step"><div class="dot">04</div><h3>Hand off live</h3><p>Production launch, training and on-call support.</p></div>
+    </div>
+  </section>
+
+  <section class="cta-sec" style="background:radial-gradient(ellipse at 30% 0%,rgba(124,58,237,.55),transparent 60%),radial-gradient(ellipse at 80% 100%,rgba(34,211,238,.4),transparent 60%),#0B0B1A">
+    <h2>Let's connect<br><span class="grad">your systems.</span></h2>
+    <p class="intro">Tell us what you're building. We'll reply within one working day.</p>
+    <div class="ctas"><span class="btn p">hello@hitchhubtech.com</span></div>
+  </section>
+  <div class="foot"><span>© 2026 hitchhubtech</span><span>AI · Cloud · Data</span></div>
+</div>
+</body>
+</html>
