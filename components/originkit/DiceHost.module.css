@@ -1,0 +1,4 @@
+.fallbackLayer { position: absolute; inset: 0; }
+.fallbackLayer[data-hidden='true'] { visibility: hidden; }
+.gpuLayer { position: absolute; inset: 0; }
+.gpuLayer:focus-within { outline: 3px solid var(--lemon); outline-offset: -7px; }

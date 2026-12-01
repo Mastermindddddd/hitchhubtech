@@ -1,68 +1,43 @@
-# hitchhubtech
+# HitchHub Tech
 
-The hitchhubtech marketing site, built with Next.js (App Router), TypeScript and Tailwind CSS.
+Next.js App Router site for the HitchHub Tech team. This version extends the original cream and pastel design, overlapping-disc logo, bold typography, ink outlines, hard shadows and floating hero tiles.
 
-## Design concept
+## Run locally
 
-**The site is a transit map.** hitchhubtech hitches systems together, so the
-five capabilities are five coloured lines that all run through one
-interchange: the hub. The palette is a "signal" set on deep navy (`night`):
-
-| Line | Capability | Colour |
-| --- | --- | --- |
-| violet | AI / ML systems | `#6D4AFF` |
-| sky | Cloud infrastructure | `#1EA7FF` |
-| aqua | Data platforms | `#00C2A8` |
-| coral | Product engineering | `#FF5E5B` |
-| amber | Systems integration | `#FFB224` |
-
-Type is Archivo Expanded with JetBrains Mono for station codes, on a cool
-off-white paper. The content column runs to 90rem (1440px).
-
-- **Hero** — headline and intro side by side, then a full-width night panel
-  with the network map: lines draw in, white trains run along them, and
-  hovering a line or its legend chip brings it forward. Live counts sit
-  beside the legend. On phones the map scrolls sideways.
-- **Work** — a grid of stations; each row of three is joined by one route
-  that draws across as you scroll, and metrics count up.
-- **Process** — sticky heading on the left, a vertical route of four stops
-  on the right.
-- **Footer** — deep violet with a transit "ticket" (From: your idea → To:
-  running system) holding the contact email.
-
-Motion rules: transform/opacity (plus SVG stroke draws) only, `--ease-out`
-from `globals.css`, hover effects gated behind `(hover: hover) and (pointer:
-fine)` (the `hh:` / `group-hh:` Tailwind variants), and opacity-only fallbacks
-under `prefers-reduced-motion`. The nav's scroll-progress bar uses CSS
-scroll-driven animations and is skipped where unsupported.
-
-## Getting started
-
-```bash
-npm install
-npm run dev
+```powershell
+npm ci
+npm run dev -- --hostname 127.0.0.1 --port 8845
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open http://127.0.0.1:8845. For a production check, stop the development server, then run `npm run build` and `npm run start -- --hostname 127.0.0.1 --port 8845`.
 
-## Where to edit things
+The original Unbounded and DM Sans fonts are bundled with their OFL licences in `app/fonts`. Next.js is pinned to 14.2.35.
 
-- `data/projects.ts` — **swap in your real shipped projects here.** Each
-  project sits on one of the five `lines`; the six included are placeholders.
-- `components/MetroMap.tsx` — the hero map (line paths, termini, labels).
-- `components/Hero.tsx` — headline, rotating words and intro.
-- `components/Process.tsx` — the four stops.
-- `components/Footer.tsx` — contact email and closing CTA.
-- `tailwind.config.js` + `app/globals.css` — colour tokens for the lines.
+## Pages and behaviour
 
-## Deploying
+- Home: floating tiles, rotating headline and an angled ticker. “Stuff we’ve shipped” displays the six original projects with their delivery years and reported figures.
+- Services: interactive workbench, a frosted ticker showing the eight service families and an iridescent ring that responds to the visitor.
+- Process: an animated route, continuous scroll progress and interactive examples of each deliverable.
+- About: the Color Hexa Sphere rotates while visible and responds to dragging. The dice use the browser's WebGPU support with a CSS tray as a fallback. Both provide reduced-motion views.
+- Templates: one carefully prepared Excel product, with a product detail page and actual fictional workbook previews.
+- Mobile navigation supports Escape. Decorative animations respect the device's reduced-motion setting.
+- Contact buttons open the visitor's email app addressed to hello@hitchhubtech.com. There is no submitted contact form or mailing list backend.
 
-This is a standard Next.js app — it deploys as-is to Vercel, Netlify, or any
-Node hosting. Run `npm run build && npm run start` to test a production build
-locally.
+The product is a preview at a proposed R149. Checkout and paid delivery are not connected, and there is no functional Buy button. Customer workbooks and ZIP files must stay outside `public`; only fictional preview images belong in the website source.
 
-## Note on fonts
+## Product scope
 
-The site loads Archivo and JetBrains Mono from Google Fonts via
-`next/font/google`, which fetches at build time — make sure the machine
-running `npm run build` / `npm run dev` has normal internet access.
+The first product is the HitchHub Tech Job & Payment Tracker: 500 jobs, 1,500 payment entries, ZAR, manual entry and visible checks. Customer files are supplied separately from this website source. The workbook passed 125 checks in Windows desktop Excel 16.0. Formula cells are unprotected; other spreadsheet apps and Excel versions are unverified. The guide describes its fixed capacity and limits.
+
+## Editing
+
+- `components/Hero.tsx`, `HeroArt.tsx`, `RotatingWord.tsx`: original hero and motion.
+- `components/Nav.tsx`, `Footer.tsx`: navigation and team branding.
+- `components/SiteMotion.tsx`: motion preference and cursor handling.
+- `components/HeroAccent.tsx`: the Templates hero illustration.
+- `data/projects.ts` and `data/services.ts`: the project evidence and service catalogue.
+- `data/templates.ts`: first product information.
+- `components/WorkbookPreview.tsx`: fictional workbook sheet previews.
+- `app/globals.css`: original palette extended across the new pages.
+
+The work cards use abstract illustrations alongside the original project descriptions, technology stacks, years and results.

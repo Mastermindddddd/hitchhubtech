@@ -1,0 +1,95 @@
+.hero { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(2rem, 4.5vw, 4.5rem); width: min(1280px, calc(100% - 80px)); margin-inline: auto; padding-block: clamp(3.5rem, 6vw, 6rem); }
+.heroCopy h1 { margin-bottom: 1.7rem; font-size: clamp(2.6rem, 4.55vw, 4.5rem); line-height: 1.12; letter-spacing: -.045em; }
+.heroCopy h1 > span { background: linear-gradient(transparent 65%, var(--mint) 65%); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.heroCopy > p { max-width: 34rem; }
+.heroCopy :global(.page-actions) { gap: .9rem; }
+.heroCopy :global(.button) { padding-inline: 1.2rem; }
+.globePanel { min-width: 0; overflow: hidden; border: 3px solid var(--ink); border-radius: 28px; background: #171a23; color: #fff4e0; box-shadow: 8px 8px 0 var(--ink); transform: rotate(1deg); }
+.hexaHost { min-width: 0; }
+.hexaCanvas { position: absolute; inset: 0; opacity: 0; }
+.hexaCanvas[data-ready='true'] { opacity: 1; }
+.sceneHeading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 1.1rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,.15); font-size: .875rem; font-weight: 700; }
+.swatches { display: flex; flex-shrink: 0; gap: 5px; }
+.swatches i { width: 11px; height: 11px; border-radius: 50%; }
+.globeStage { position: relative; aspect-ratio: 1.13; min-height: 300px; overflow: hidden; background: radial-gradient(ellipse at 47% 43%, #34374a 0, #1c202c 45%, #11141b 80%); cursor: grab; touch-action: pan-y; user-select: none; }
+.globeStage:active { cursor: grabbing; }
+.globeStage:focus-visible { z-index: 1; outline: 3px solid var(--lemon); outline-offset: -7px; border-radius: 8px; }
+.globeCanvas, .globeFallback { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.globeFallback[data-ready='true'] { visibility: hidden; }
+.globeStamp { position: absolute; right: 16px; bottom: 15px; padding: .3rem .65rem; border: 1.5px solid var(--ink); border-radius: 7px; background: var(--lemon); color: var(--ink); font-size: .875rem; font-weight: 800; transform: rotate(-6deg); pointer-events: none; }
+.sceneFooter { display: flex; align-items: center; justify-content: space-between; gap: .9rem; padding: 1rem 1.1rem; border-top: 1px solid rgba(255,255,255,.15); }
+.sceneFooter > p { max-width: 11rem; margin: 0; color: #d5d4df; font-size: .875rem; line-height: 1.5; }
+.sceneControls { display: flex; flex-wrap: wrap; gap: .5rem; }
+.sceneControls button { min-height: 40px; padding: .45rem .7rem; border: 1.5px solid #fff4e0; border-radius: 999px; background: transparent; color: #fff4e0; font-size: .875rem; font-weight: 700; line-height: 1.3; }
+.sceneControls button:focus-visible { outline-color: var(--lemon); }
+.sceneControls button:hover { background: #fff4e0; color: var(--ink); }
+
+.dicePanel { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 2rem; overflow: hidden; margin-top: 2.5rem; border: 3px solid var(--ink); border-radius: 26px; background: var(--lav); box-shadow: 7px 7px 0 var(--ink); }
+.diceCopy { padding: 2rem 0 2rem 2rem; }
+.diceCopy :global(.eyebrow) { margin-bottom: .8rem; }
+.diceCopy h3 { margin-bottom: .85rem; font-size: clamp(1.5rem, 2.2vw, 2rem); }
+.diceCopy > p:not(:first-child) { max-width: 30rem; margin-bottom: 1.4rem; font-size: 1rem; line-height: 1.65; }
+.diceCopy button { padding: .65rem 1.1rem; min-height: 46px; }
+.diceTray { position: relative; align-self: stretch; min-height: 260px; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, #414052 0, #20222e 55%, #14171e 100%); perspective: 800px; }
+.diceFloor { position: absolute; right: -20%; bottom: -25px; left: -20%; height: 65%; border-top: 1px solid rgba(255,255,255,.15); border-radius: 50%; background: radial-gradient(ellipse at 50% 0, #30313b 0, #181b22 70%); transform: rotate(-7deg); }
+.dieSlot { position: absolute; width: var(--die-size); height: var(--die-size); perspective: 600px; transform: translate(-50%, -50%); }
+.dieShadow { position: absolute; right: -15%; bottom: -20%; left: -15%; height: 28%; border-radius: 50%; background: rgba(0,0,0,.65); filter: blur(7px); }
+.dieTravel, .dieCube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.dieCube { transform: rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)); }
+.dieFace { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 2px; padding: calc(var(--die-size) * .14); border: 1.5px solid rgba(18,18,18,.85); border-radius: calc(var(--die-size) * .13); background: linear-gradient(135deg, rgba(255,255,255,.45), rgba(0,0,0,.13)), var(--die-color); box-shadow: inset 1px 1px 2px rgba(255,255,255,.75), inset -2px -2px 3px rgba(0,0,0,.16); backface-visibility: hidden; }
+.dieFace > span { display: grid; place-items: center; }
+.dieFace i { width: 88%; aspect-ratio: 1; border-radius: 50%; background: #1b1d26; box-shadow: inset 1px 1px 2px #000, 0 1px 0 rgba(255,255,255,.5); }
+.dieRolled .dieCube { animation: dieSpin 1250ms cubic-bezier(.15,.6,.23,1) var(--delay) both; }
+.dieRolled .dieTravel { animation: dieToss 1250ms ease-out var(--delay) both; }
+.diceTray[data-active='false'] .dieCube, .diceTray[data-active='false'] .dieTravel { animation-play-state: paused; }
+.diceTray[data-motion='false'] .dieCube, .diceTray[data-motion='false'] .dieTravel { animation: none; }
+.diceCaption { position: absolute; right: 15px; bottom: 12px; left: 15px; color: #d5d4df; font-size: .8125rem; line-height: 1.4; text-align: center; }
+
+@keyframes dieSpin {
+  from { transform: rotateX(var(--from-x)) rotateY(var(--from-y)) rotateZ(var(--from-z)); }
+  to { transform: rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)); }
+}
+@keyframes dieToss {
+  0%, 100% { transform: translate3d(0,0,0); }
+  27% { transform: translate3d(var(--drift), calc(var(--hop) * -1), 0); }
+  57% { transform: translate3d(0,0,0); }
+  74% { transform: translate3d(calc(var(--drift) * -.3), calc(var(--hop) * -.24), 0); }
+  88% { transform: translate3d(0,0,0); }
+  94% { transform: translate3d(0,-4px,0); }
+}
+
+@media (max-width: 1100px) {
+  .hero { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .heroCopy h1 { font-size: clamp(2.4rem, 4.4vw, 3.5rem); }
+  .sceneFooter { align-items: start; flex-direction: column; }
+  .sceneFooter > p { max-width: none; }
+}
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; gap: 2.5rem; }
+  .heroCopy { max-width: 44rem; }
+  .heroCopy h1 { font-size: clamp(2.5rem, 6.8vw, 4rem); }
+  .globePanel { width: min(100%, 570px); margin-inline: auto; }
+  .hexaHost { width: min(100%, 570px); margin-inline: auto; }
+  .globeStage { aspect-ratio: 1.2; }
+  .sceneFooter { flex-direction: row; align-items: center; }
+  .sceneFooter > p { max-width: 12rem; }
+  .dicePanel { grid-template-columns: 1fr; gap: 0; }
+  .diceCopy { padding: 1.7rem; }
+  .diceTray { min-height: 250px; border-top: 3px solid var(--ink); }
+}
+@media (max-width: 600px) {
+  .hero { width: calc(100% - 40px); padding-top: 3rem; }
+  .heroCopy h1 { font-size: clamp(2.2rem, 8.8vw, 3.1rem); }
+  .globePanel { transform: none; }
+  .sceneHeading { padding: .9rem 1rem; font-size: .8125rem; }
+  .globeStage { min-height: 290px; }
+  .sceneFooter { flex-direction: column; align-items: start; padding: .9rem 1rem; }
+  .sceneFooter > p { max-width: none; }
+  .sceneControls button { min-height: 42px; }
+  .diceCopy { padding: 1.4rem; }
+  .diceTray { min-height: 260px; }
+  .dieSlot { scale: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dieRolled .dieCube, .dieRolled .dieTravel { animation: none; }
+}
