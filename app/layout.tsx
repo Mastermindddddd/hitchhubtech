@@ -1,37 +1,15 @@
 import type { Metadata } from 'next';
-import { Unbounded, DM_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
+import Nav from '@/components/Nav';
+import Footer from '@/components/Footer';
+import SiteMotion from '@/components/SiteMotion';
 import './globals.css';
-
-const display = Unbounded({
-  subsets: ['latin'],
-  variable: '--font-display',
-  display: 'swap',
-});
-const sans = DM_Sans({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
+const display = localFont({ src: './fonts/unbounded-latin.woff2', variable: '--font-display', display: 'swap', weight: '200 900' });
+const sans = localFont({ src: './fonts/dm-sans-latin.woff2', variable: '--font-sans', display: 'swap', weight: '100 1000' });
 export const metadata: Metadata = {
-  title: 'hitchhubtech — Tech that clicks together',
-  description:
-    'hitchhubtech builds the AI, cloud and data systems that snap your teams, tools and decisions into one network. See the projects we have shipped.',
+  title: { default: 'HitchHub Tech | Interfaces, systems and practical digital tools', template: '%s | HitchHub Tech' },
+  description: 'HitchHub Tech combines UI engineering, full-stack development and data tools. Explore our services and carefully prepared Excel templates.',
 };
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
-      <body className="antialiased">
-        <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
-        {children}
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="en" className={`${display.variable} ${sans.variable}`}><body className="antialiased"><SiteMotion><a className="skip-link" href="#main">Skip to content</a><Nav /><main id="main" tabIndex={-1}>{children}</main><Footer /></SiteMotion></body></html>;
 }

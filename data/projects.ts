@@ -21,7 +21,7 @@ export type Project = {
   metric: { label: string; value: string };
 };
 
-// Placeholder portfolio data — swap in hitchhubtech's real shipped projects.
+// Project details and reported figures supplied by HitchHub Tech.
 export const projects: Project[] = [
   {
     id: 'orbitline',

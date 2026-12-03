@@ -1,19 +1,21 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useSiteMotion } from './SiteMotion';
 
 // Cycles a highlighted word. All words share one grid cell so the line keeps
 // the width of the longest word and nothing around it reflows.
 export default function RotatingWord({ words, interval = 2600 }: { words: { text: string; className: string }[]; interval?: number }) {
   const [i, setI] = useState(0);
+  const { enabled } = useSiteMotion();
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!enabled) return;
     const id = window.setInterval(() => {
       if (!document.hidden) setI((n) => (n + 1) % words.length);
     }, interval);
     return () => window.clearInterval(id);
-  }, [words.length, interval]);
+  }, [words.length, interval, enabled]);
 
   const prev = (i - 1 + words.length) % words.length;
 

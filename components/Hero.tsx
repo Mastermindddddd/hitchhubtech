@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import Link from 'next/link';
 import HeroArt from './HeroArt';
 import RotatingWord from './RotatingWord';
 
@@ -26,18 +27,18 @@ export default function Hero() {
         </h1>
 
         <p className="hero-in mt-8 max-w-[34rem] text-[clamp(1.1rem,1.6vw,1.3rem)] font-medium leading-[1.5] text-pretty" style={d(300)}>
-          hitchhubtech builds the AI, cloud and data systems that snap your
-          teams, tools and decisions into one network — and we ship them
-          running.
+          HitchHub Tech brings websites, applications and data tools together.
+          We design the interface, build the logic and connect the pieces
+          your business needs.
         </p>
 
         <div className="hero-in mt-9 flex flex-wrap gap-4" style={d(400)}>
-          <a href="#work" className="pbtn bg-mint px-7 py-4 text-[17px]">
-            See our work <span className="arrow" aria-hidden="true">↗</span>
-          </a>
-          <a href="#contact" className="pbtn bg-white px-7 py-4 text-[17px]">
-            Book a call
-          </a>
+          <Link href="/services" className="pbtn bg-mint px-7 py-4">
+            Explore our services
+          </Link>
+          <Link href="/templates" className="pbtn bg-white px-7 py-4">
+            Browse templates
+          </Link>
         </div>
       </div>
 
